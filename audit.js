@@ -2,11 +2,11 @@
   const form = document.querySelector("#audit-form");
   const result = document.querySelector("#audit-result");
   const messageField = document.querySelector("#audit-message");
-  const smsLink = document.querySelector("#audit-sms");
+  const whatsappLink = document.querySelector("#audit-sms");
   const copyButton = document.querySelector("#audit-copy");
   const status = document.querySelector("#audit-status");
 
-  if (!form || !result || !messageField || !smsLink || !copyButton || !status) return;
+  if (!form || !result || !messageField || !whatsappLink || !copyButton || !status) return;
 
   const value = (name) => form.elements[name].value.trim();
 
@@ -27,7 +27,7 @@
 
     const message = lines.join("\n");
     messageField.value = message;
-    smsLink.href = `sms:+79537401443?body=${encodeURIComponent(message)}`;
+    whatsappLink.href = `https://wa.me/79537401443?text=${encodeURIComponent(message)}`;
     result.hidden = false;
     status.textContent = "";
     result.scrollIntoView({ behavior: "smooth", block: "nearest" });

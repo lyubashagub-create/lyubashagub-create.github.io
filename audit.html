@@ -48,7 +48,7 @@
 
       <section class="audit-form-card" aria-labelledby="audit-form-title">
         <h2 id="audit-form-title">Оставьте данные объекта</h2>
-        <p class="audit-form-card__intro">Страница подготовит сообщение. Вы сможете отправить его обычным SMS — без VPN и сторонних форм.</p>
+        <p class="audit-form-card__intro">Страница подготовит сообщение. Вы сможете отправить его в WhatsApp — без сторонних форм.</p>
 
         <form class="audit-form" id="audit-form">
           <div class="audit-field">
@@ -76,15 +76,15 @@
             <textarea id="audit-task" name="task" placeholder="Например: мало прямых бронирований или гостям сложно найти цены"></textarea>
           </div>
           <button class="button button--primary audit-form__submit" type="submit">Подготовить заявку</button>
-          <p class="audit-privacy">Введённые данные остаются на вашем устройстве. Сайт ничего не отправляет автоматически.</p>
+          <p class="audit-privacy">Введённые данные остаются на вашем устройстве, пока гость сам не отправит заявку в WhatsApp.</p>
         </form>
 
         <div class="audit-result" id="audit-result" hidden aria-live="polite">
           <h3>Заявка готова</h3>
-          <p>Проверьте текст и выберите удобный способ.</p>
+          <p>Проверьте текст и отправьте его в WhatsApp.</p>
           <textarea id="audit-message" readonly aria-label="Текст заявки"></textarea>
           <div class="audit-result__actions">
-            <a class="button button--primary" id="audit-sms" href="sms:+79537401443">Отправить по SMS</a>
+            <a class="button button--primary" id="audit-sms" href="https://wa.me/79537401443" target="_blank" rel="noopener">Отправить в WhatsApp</a>
             <button class="button audit-result__secondary" id="audit-copy" type="button">Скопировать текст</button>
           </div>
           <p class="audit-status" id="audit-status"></p>
