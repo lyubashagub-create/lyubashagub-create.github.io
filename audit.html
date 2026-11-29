@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Бесплатный аудит сайта гостиницы: первый экран, мобильная версия и путь до прямого бронирования.">
+  <title>Бесплатный аудит сайта гостиницы — Любовь Губанова</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d252a'/%3E%3Cpath d='M14 40h36M18 47c6-4 10-4 14 0s8 4 14 0' fill='none' stroke='%23e4ad61' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M21 34c0-7 5-12 11-12s11 5 11 12' fill='none' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Prata&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="audit-page">
+  <a class="skip-link" href="#audit-form">Перейти к форме</a>
+
+  <header class="audit-header">
+    <nav class="nav audit-nav shell" aria-label="Навигация страницы аудита">
+      <a class="brand" href="index.html" aria-label="Вернуться на главную страницу">
+        <span class="brand__mark">ЛГ</span>
+        <span>Любовь Губанова</span>
+      </a>
+      <a class="audit-back" href="index.html">Вернуться на сайт</a>
+    </nav>
+
+    <div class="audit-hero shell">
+      <p class="eyebrow">Бесплатный аудит сайта гостиницы</p>
+      <h1>Покажу, что мешает гостю перейти от просмотра к бронированию</h1>
+      <p class="audit-hero__lead">Проверю сайт глазами гостя и выделю три приоритетных улучшения. Без сложных отчётов и обязательств продолжать работу.</p>
+    </div>
+  </header>
+
+  <main class="audit-main">
+    <div class="shell audit-layout">
+      <section class="audit-info" aria-labelledby="audit-check-title">
+        <p class="eyebrow eyebrow--dark">Что входит</p>
+        <h2 id="audit-check-title">Короткая проверка ключевого пути гостя</h2>
+        <p>Цель — быстро увидеть препятствия, из-за которых посетитель сайта может не дойти до прямого бронирования.</p>
+
+        <ul class="audit-checks">
+          <li><span>1</span><div><strong>Первый экран</strong><small>Понятно ли, что предлагает гостиница и почему стоит выбрать её.</small></div></li>
+          <li><span>2</span><div><strong>Мобильная версия</strong><small>Удобно ли смотреть номера, цены и контакты с телефона.</small></div></li>
+          <li><span>3</span><div><strong>Путь до бронирования</strong><small>Легко ли найти даты, цену и перейти к оформлению заявки.</small></div></li>
+        </ul>
+
+        <p class="audit-scope"><strong>Важно:</strong> бесплатная проверка касается только сайта. Полный аудит агрегаторов, тарифов, рекламы и репутации проводится отдельно.</p>
+      </section>
+
+      <section class="audit-form-card" aria-labelledby="audit-form-title">
+        <h2 id="audit-form-title">Оставьте данные объекта</h2>
+        <p class="audit-form-card__intro">Страница подготовит сообщение. Вы сможете отправить его обычным SMS — без VPN и сторонних форм.</p>
+
+        <form class="audit-form" id="audit-form">
+          <div class="audit-field">
+            <label for="audit-name">Ваше имя</label>
+            <input id="audit-name" name="name" autocomplete="name" required>
+          </div>
+          <div class="audit-field">
+            <label for="audit-phone">Телефон для связи</label>
+            <input id="audit-phone" name="phone" type="tel" autocomplete="tel" required>
+          </div>
+          <div class="audit-field">
+            <label for="audit-hotel">Название гостиницы</label>
+            <input id="audit-hotel" name="hotel" required>
+          </div>
+          <div class="audit-field">
+            <label for="audit-city">Город</label>
+            <input id="audit-city" name="city" autocomplete="address-level2" required>
+          </div>
+          <div class="audit-field audit-field--wide">
+            <label for="audit-url">Ссылка на сайт</label>
+            <input id="audit-url" name="url" inputmode="url" placeholder="https://..." required>
+          </div>
+          <div class="audit-field audit-field--wide">
+            <label for="audit-task">Что хотелось бы улучшить? <span aria-hidden="true">(необязательно)</span></label>
+            <textarea id="audit-task" name="task" placeholder="Например: мало прямых бронирований или гостям сложно найти цены"></textarea>
+          </div>
+          <button class="button button--primary audit-form__submit" type="submit">Подготовить заявку</button>
+          <p class="audit-privacy">Введённые данные остаются на вашем устройстве. Сайт ничего не отправляет автоматически.</p>
+        </form>
+
+        <div class="audit-result" id="audit-result" hidden aria-live="polite">
+          <h3>Заявка готова</h3>
+          <p>Проверьте текст и выберите удобный способ.</p>
+          <textarea id="audit-message" readonly aria-label="Текст заявки"></textarea>
+          <div class="audit-result__actions">
+            <a class="button button--primary" id="audit-sms" href="sms:+79537401443">Отправить по SMS</a>
+            <button class="button audit-result__secondary" id="audit-copy" type="button">Скопировать текст</button>
+          </div>
+          <p class="audit-status" id="audit-status"></p>
+        </div>
+
+        <div class="audit-direct" aria-label="Другие способы связи">
+          <a href="tel:+79537401443">Позвонить: +7 953 740-14-43</a>
+          <a href="https://wa.me/79537401443" target="_blank" rel="noopener">WhatsApp, если доступен</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="shell footer__inner">
+      <span>Любовь Губанова</span>
+      <span>Внешний руководитель онлайн-продаж гостиниц</span>
+    </div>
+  </footer>
+
+  <script src="audit.js"></script>
+</body>
+</html>
